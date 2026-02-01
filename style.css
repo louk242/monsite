@@ -1,0 +1,243 @@
+/* --- Styles Généraux --- */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(to bottom right, #0b1220, #13202b);
+    color: #dbe6ef;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding-top: 18px;
+    min-height: 100vh;
+    margin: 0;
+    overflow: auto;
+} 
+
+.dashboard { background: rgba(18,25,33,0.85); border: 1px solid rgba(255,255,255,0.04); }
+.dashboard h1 { color: #f1f7fb; }
+.stats-display { color: #cfe6f3; }
+.energy-container { background: linear-gradient(90deg,#0f1724,#13202b); border: 1px solid rgba(255,255,255,0.03); }
+.energy-fill { color: #0b1220; font-weight:700; text-shadow:none; }
+
+
+/* --- Dashboard --- */
+.dashboard {
+    background: rgba(18,25,33,0.9);
+    padding: 10px 14px;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+    margin-bottom: 6px;
+    text-align: center;
+    width: 92%;
+    max-width: 420px;
+    position: relative;
+    z-index: 10;
+}
+.dashboard h1 {
+    color: #eaf6ff;
+    margin-bottom: 6px;
+    font-size: 1.2em;
+}
+.stats-display {
+    display: flex;
+    justify-content: space-between;
+    gap:8px;
+    margin-bottom: 8px;
+    font-weight: 700;
+    color: #cfe6f3;
+    font-size: 0.95em;
+}
+.rules { display:none; }
+
+/* --- Barre d'Énergie --- */
+.energy-container {
+    width: 100%;
+    height: 18px;
+    background: linear-gradient(90deg,#0f1724,#13202b);
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.03);
+    position: relative;
+}
+.energy-fill {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(to right, #70d6a7, #2ecc71);
+    transition: width 0.4s linear, background 0.4s linear;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #071017;
+    font-size: 0.78em;
+    font-weight:700;
+} 
+
+/* --- Map --- */
+#game-map {
+    margin-top: 4px;
+    width: 740px;
+    height: 420px;
+    max-width: calc(100vw - 40px);
+    background: url('image/aaa6ba32-8ebf-4873-acb9-91d4ca81434d.webp') no-repeat center center / cover;
+    border: 3px solid rgba(255,255,255,0.04);
+    border-radius: 16px;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(2,8,18,0.6);
+    overflow: hidden;
+} 
+
+/* --- Lieux --- */
+.location {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    background-size: 60% auto;
+    background-repeat: no-repeat;
+    background-position: center 40%;
+    border-radius: 10px;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.5);
+    cursor: pointer;
+    padding-bottom: 6px;
+    font-size: 0.85em;
+    font-weight: 700;
+    color: #dbe6ef;
+    text-shadow: 0 1px 0 rgba(0,0,0,0.6);
+    background-color: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.03);
+    overflow: visible;
+}
+
+/* Place labels absolutely so they don't affect icon positioning */ 
+.location:hover {
+    transform: scale(1.06) translateY(-4px);
+    z-index: 6;
+}
+.location.disabled { pointer-events: none; opacity: 0.6; filter: grayscale(0.06); transform: none; }
+.loc-label {
+    position: absolute;
+    bottom: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0,0,0,0.55);
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 0.78em;
+    color: #ffffff;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.35);
+    pointer-events: none;
+    z-index: 6;
+}
+
+/* --- Work table inside rules --- */
+.work-table { margin-top:8px; display:block; background:rgba(255,255,255,0.96); border-radius:8px; padding:8px; border:1px solid #e6eef2; width:100%; max-width:420px; margin-left:auto; margin-right:auto; }
+.work-row { display:grid; grid-template-columns: 1fr 90px 90px; gap:8px; padding:6px 4px; align-items:center; }
+.work-row:nth-child(1) { font-weight:700; color:#2c3e50; border-bottom:1px dashed #e3eef3; padding-bottom:8px; }
+.work-row span { font-size:0.9em; }
+
+/* --- Location tooltip --- */
+.loc-tooltip { position: absolute; pointer-events: none; background: rgba(10,10,10,0.9); color: #fff; padding:8px 10px; border-radius:8px; font-size:0.9em; z-index: 2000; transform: translate(-50%, -110%); box-shadow: 0 8px 24px rgba(0,0,0,0.35); white-space:nowrap; }
+.loc-tooltip.hidden { display:none }
+.loc-tooltip .name { font-weight:700; display:block; margin-bottom:4px; }
+.loc-tooltip .stat { opacity:0.92; font-size:0.85em }
+
+
+/* --- Modal Shop --- */
+.modal.hidden { display: none; }
+.modal {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0,0,0,0.4);
+    z-index: 1000;
+}
+.modal-content {
+    background: #fff;
+    padding: 18px 22px;
+    border-radius: 10px;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.2);
+    width: 320px;
+    text-align: center;
+}
+.modal-content .shop-items { display:flex; flex-direction:column; gap:8px; margin:10px 0; }
+.modal-content .shop-items button { padding:8px; border-radius:6px; border:1px solid #ddd; background:#f8f9fb; cursor:pointer; }
+.modal-content .shop-items button:hover { background:#eef6ff }
+.modal-content .secondary { margin-top:8px; padding:8px 10px; background:#fff; border:1px solid #ccc; cursor:pointer; }
+
+/* --- Toast --- */
+.toast { position: fixed; right: 20px; bottom: 20px; background: rgba(0,0,0,0.8); color:#fff; padding:10px 14px; border-radius:8px; box-shadow: 0 4px 20px rgba(0,0,0,0.2); z-index:1200; }
+.toast.hidden { display:none }
+
+/* --- Controls --- */
+.controls { display:flex; gap:6px; justify-content:center; margin-top:6px; }
+.controls button { padding:6px 8px; border-radius:6px; border:1px solid rgba(255,255,255,0.04); background: rgba(255,255,255,0.03); color: #dbe6ef; cursor:pointer; box-shadow: none; } 
+
+/* --- Work Progress --- */
+.work-progress { width: 100%; max-width: 360px; margin: 8px auto 0; display:flex; align-items:center; gap:8px; }
+.work-bar { flex:1; height: 10px; background: rgba(255,255,255,0.03); border-radius:8px; overflow:hidden; border:1px solid rgba(255,255,255,0.03); }
+.work-fill { height:100%; width:0%; background:linear-gradient(90deg,#70d6a7,#2ecc71); transition:width 0.2s linear; }
+.work-text { min-width:120px; font-size:0.85em; color:#cfe6f3; }
+.work-progress.hidden { display:none }
+
+/* --- Result modal tweak for important messages --- */
+.modal-content h3 { margin-top:0; }
+#result-title { color: #2c3e50; }
+
+/* --- Personnage --- */
+#player {
+    width: 60px;
+    height: 60px;
+    background-image: url('image/femme.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    position: absolute;
+    top: 40px;
+    left: 40px;
+    z-index: 10;
+    transition: top 0.6s ease-in-out, left 0.6s ease-in-out, transform 0.3s ease-in-out;
+}
+
+
+/* Images pour chaque lieu */
+#loc-house { background-image: url('image/loger.png'); }
+#loc-bar { background-image: url('image/comptoir-de-bar.png'); }
+#loc-business { background-image: url('image/entreprise.png'); }
+#loc-farm { background-image: url('image/les-terres-agricoles.png'); }
+#loc-tattoo { background-image: url('image/studio-de-tatouage.png'); }
+#loc-peche { background-image: url('image/bateau-de-peche.png'); }
+#loc-shop { background-image: url('image/shopping-store.png'); }
+#loc-hospital { background-image: url('image/batiment-de-lhopital.png'); }
+
+.location { background-color: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.03); }
+.location.disabled { opacity: 0.45; filter: grayscale(0.2); }
+
+
+/* --- Personnage --- */
+#player {
+    width: 48px;
+    height: 48px;
+    background-image: url('image/femme.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    position: absolute;
+    top: 28px;
+    left: 28px;
+    z-index: 12;
+    transition: top 0.45s ease-in-out, left 0.45s ease-in-out, transform 0.25s ease-in-out;
+} 
+
+/* --- Animation --- */
+@keyframes walk-bounce {
+    0%,100% { transform: translateY(0) scaleX(1); }
+    25% { transform: translateY(-5px) scaleX(1.02); }
+    75% { transform: translateY(2px) scaleX(0.98); }
+}
+@keyframes idle-breath {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-2px); }
+}
+.idle { animation: idle-breath 2s infinite ease-in-out; }
+.walk { animation: walk-bounce 0.5s infinite; }

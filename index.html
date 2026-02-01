@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Money Break Me</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Dashboard -->
+    <div class="dashboard">
+        <h1>Money Break Me</h1>
+        <div class="stats-display">
+            <div id="argent">Argent: 0 M</div>
+            <div>Énergie: <span id="energie-text">100%</span></div>
+        </div>
+
+        <div class="energy-container">
+            <div class="energy-fill" data-energy="high">100%</div>
+        </div>
+    </div>
+
+        <div class="controls">
+            <button id="save-btn">💾 Sauvegarder</button>
+            <button id="load-btn">📂 Charger</button>
+            <button id="reset-btn">🔁 Recommencer</button>
+        </div>
+
+        <div id="work-progress" class="work-progress hidden">
+            <div class="work-bar"><div class="work-fill"></div></div>
+            <div class="work-text">Travail en cours...</div>
+        </div>
+
+    <!-- Map -->
+    <div id="game-map">
+        <div class="location" id="loc-house" data-name="Maison" style="top:40px; left:40px;"><span class="loc-label">Maison</span></div>
+        <div class="location" id="loc-bar" data-name="Bar" style="top:70px; left:620px;"><span class="loc-label">Bar</span></div>
+        <div class="location" id="loc-business" data-name="Entreprise" data-gain="100" data-energie="-30" style="top:340px; left:160px;"><span class="loc-label">Entreprise</span></div>
+        <div class="location" id="loc-farm" data-name="Ferme" data-gain="110" data-energie="-80" style="top:360px; left:460px;"><span class="loc-label">Ferme</span></div>
+        <div class="location" id="loc-tattoo" data-name="Tattoo" data-gain="90" data-energie="-40" style="top:220px; left:300px;"><span class="loc-label">Tattoo</span></div>
+        <div class="location" id="loc-peche" data-name="Pêche" data-gain="60" data-energie="-20" style="top:140px; left:480px;"><span class="loc-label">Pêche</span></div>
+        <div class="location" id="loc-shop" data-name="Magasin" data-gain="-10" data-energie="50" style="top:50px; left:650px;"><span class="loc-label">Magasin</span></div>
+        <div class="location" id="loc-hospital" data-name="Hôpital" data-gain="-50" data-energie="90" style="top:360px; left:580px;"><span class="loc-label">Hôpital</span></div>
+
+        <!-- Personnage -->
+        <div id="player" class="idle"></div>
+        <div id="loc-tooltip" class="loc-tooltip hidden"></div>
+    </div>
+
+    <!-- Shop Modal -->
+    <div id="shop-modal" class="modal hidden">
+        <div class="modal-content">
+            <h3>Magasin</h3>
+            <p>Choisissez un produit :</p>
+            <div class="shop-items">
+                <button data-cost="15" data-energy="50">Fruit (+50%) - 15 M</button>
+                <button data-cost="12" data-energy="40">Juice (+40%) - 12 M</button>
+                <button data-cost="8" data-energy="20">Cake (+20%) - 8 M</button>
+            </div>
+            <button id="shop-close" class="secondary">Annuler</button>
+        </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <!-- Result Modal -->
+    <div id="result-modal" class="modal hidden">
+        <div class="modal-content">
+            <h3 id="result-title">Résultat</h3>
+            <p id="result-msg"></p>
+            <button id="result-restart">Recommencer</button>
+        </div>
+    </div>
+
+    <div style="margin-top:20px;">
+        <p style="color:#555; font-style:italic;">Cliquez sur les lieux pour que votre personnage se déplace !</p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
